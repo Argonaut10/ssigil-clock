@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The SSIGIL Clock</title>
+<meta name="description" content="The SSIGIL Clock stands at 23:35. Set by consensus by twenty-one researchers in Lodz, July 2026, it measures how close the international system is to a cyber incident that triggers cascading, alliance-driven escalation.">
+<meta property="og:title" content="The SSIGIL Clock — 23:35">
+<meta property="og:description" content="Twenty-five minutes to midnight. A consensus risk instrument on the cyber accountability gap, set by the SSIGIL 2026 cohort and proposed for annual resetting by the multistakeholder community.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%2316625a' stroke-width='7'/%3E%3Cline x1='50' y1='50' x2='45' y2='28' stroke='%23161a19' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='35' y2='76' stroke='%23a8451a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #f5f6f5;
+    --surface: #ffffff;
+    --fg: #161a19;
+    --muted: #5a6562;
+    --line: #dde2e0;
+    --rule: #c6cfcc;
+    --accent: #16625a;
+    --mark: #a8451a;
+    --face: #ffffff;
+    --dial: #16625a;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1312; --surface: #181d1c; --fg: #eaeeec; --muted: #98a4a0;
+      --line: #28302e; --rule: #38423f; --accent: #68c8b9; --mark: #ec9461;
+      --face: #141918; --dial: #68c8b9;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1312; --surface: #181d1c; --fg: #eaeeec; --muted: #98a4a0;
+    --line: #28302e; --rule: #38423f; --accent: #68c8b9; --mark: #ec9461;
+    --face: #141918; --dial: #68c8b9;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  img { max-width: 100%; }
+
+  .wrap {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: calc(2.5rem + env(safe-area-inset-top, 0px)) calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .hero { text-align: center; margin-bottom: 2rem; }
+  .dialwrap { width: min(220px, 60vw); margin: 0 auto 1.25rem; }
+  svg { display: block; width: 100%; height: auto; }
+
+  .reading {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: clamp(2.6rem, 14vw, 3.6rem);
+    font-weight: 600; letter-spacing: -.02em;
+    margin: 0; line-height: 1;
+  }
+  .caption {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .7rem; font-weight: 600; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--accent);
+    margin: .6rem 0 0;
+  }
+  h1 {
+    font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em;
+    margin: 1.5rem 0 0; text-wrap: balance;
+  }
+
+  p { margin: 0 0 1rem; }
+  .lede { font-size: 1.05rem; }
+  .muted { color: var(--muted); }
+
+  h2 {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem; font-weight: 600; letter-spacing: .13em;
+    text-transform: uppercase; color: var(--accent);
+    margin: 2.25rem 0 .7rem;
+    padding-bottom: .35rem; border-bottom: 1px solid var(--rule);
+  }
+
+  .ask {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--mark);
+    border-radius: 8px;
+    padding: 1.1rem 1.15rem;
+    margin: 1.25rem 0;
+  }
+  .ask p:last-child { margin-bottom: 0; }
+  .rule { font-weight: 600; }
+
+  .cta {
+    display: block; text-align: center;
+    background: var(--accent); color: var(--bg);
+    font-weight: 600; font-size: 1.05rem;
+    text-decoration: none;
+    padding: .95rem 1.25rem; border-radius: 8px;
+    margin: 1.5rem 0 .6rem;
+  }
+  .cta:hover, .cta:focus { opacity: .9; }
+  .ctanote { font-size: .82rem; color: var(--muted); text-align: center; margin: 0; }
+
+  .meta {
+    margin-top: 2.5rem; padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+    font-size: .85rem; color: var(--muted);
+  }
+  .meta p { margin: 0 0 .5rem; }
+  .meta a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="dialwrap">
+      <svg viewBox="0 0 200 200" role="img" aria-label="A clock face reading twenty-five minutes to midnight">
+        <circle cx="100" cy="100" r="88" fill="var(--face)" stroke="var(--dial)" stroke-width="3"/>
+        <g stroke="var(--dial)" stroke-width="3" stroke-linecap="round">
+          <line x1="100" y1="18" x2="100" y2="32"/>
+          <line x1="182" y1="100" x2="168" y2="100"/>
+          <line x1="100" y1="182" x2="100" y2="168"/>
+          <line x1="18" y1="100" x2="32" y2="100"/>
+        </g>
+        <g stroke="var(--dial)" stroke-width="1.5" stroke-linecap="round" opacity=".55">
+          <line x1="141" y1="28.9" x2="134.5" y2="40.2"/>
+          <line x1="171.1" y1="59" x2="159.8" y2="65.5"/>
+          <line x1="171.1" y1="141" x2="159.8" y2="134.5"/>
+          <line x1="141" y1="171.1" x2="134.5" y2="159.8"/>
+          <line x1="59" y1="171.1" x2="65.5" y2="159.8"/>
+          <line x1="28.9" y1="141" x2="40.2" y2="134.5"/>
+          <line x1="28.9" y1="59" x2="40.2" y2="65.5"/>
+          <line x1="59" y1="28.9" x2="65.5" y2="40.2"/>
+        </g>
+        <line x1="100" y1="100" x2="90.9" y2="59.0" stroke="var(--fg)" stroke-width="6" stroke-linecap="round"/>
+        <line x1="100" y1="100" x2="70.0" y2="152.0" stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="5" fill="var(--fg)"/>
+      </svg>
+    </div>
+    <p class="reading">23:35</p>
+    <p class="caption">Twenty-five minutes to midnight</p>
+    <h1>The SSIGIL Clock</h1>
+  </div>
+
+  <p class="lede">Midnight is a cyber incident that triggers cascading, alliance-driven escalation. The Clock measures how close the international system is to it.</p>
+
+  <h2>Why it exists</h2>
+
+  <p>International law on state responsibility for harmful cyber operations already exists. What does not exist is any venue competent to examine a specific allegation that a state failed to prevent harm originating in its territory.</p>
+
+  <p>Courts and tribunals have the competence but need the consent of the states concerned, which has never been given in a case of this kind. The standing multilateral bodies need no consent, but their mandate covers responsible state behaviour in general rather than any particular allegation. A claim falls between the two.</p>
+
+  <p>What is missing is therefore not jurisdiction but competence, and competence is conferred by states. The gap is institutional rather than doctrinal, which is also why it can be closed.</p>
+
+  <h2>Who set it, and how</h2>
+
+  <p>Twenty-one students and young researchers at the Summer School on Internet Governance and International Law, in Łódź, in July 2026. The time was reached by consensus in open debate. Opening proposals ranged from 23:30 to 23:45, and the published report records the reasoning for each, the counter-arguments that moved people, and the points on which the room could not agree.</p>
+
+  <h2>23:35 is a baseline, not a verdict</h2>
+
+  <p>The cohort proposes that the Clock be reset at each Internet Governance Forum, owned and updated by the multistakeholder community, so that a sequence of readings shows a trajectory rather than a snapshot. This page is how that starts.</p>
+
+  <div class="ask">
+    <p><span class="rule">Propose a time.</span> One rule carries over from the room that set it: every proposed move must be anchored in a norm, case or incident. Proposals without supporting reasoning are recorded, but they are not counted.</p>
+    <p class="muted">This is a call for reasoned submissions, not a poll. What you send becomes input to the next setting.</p>
+  </div>
+
+  <!-- ===================================================================
+       REPLACE the href below with the Google Form URL before going live.
+       The page address stays the same, so the printed QR code is unaffected
+       by this change, and by any later change of form.
+       =================================================================== -->
+  <a class="cta" href="#">Propose a time, with evidence</a>
+  <p class="ctanote">Takes about three minutes.</p>
+
+  <div class="meta">
+    <p><strong>Twenty-Five Minutes to Midnight: The Accountability Gap</strong> — SSIGIL 2026. Summer School on Internet Governance and International Law, University of Łódź.</p>
+    <p>Presented at the 21st Internet Governance Forum, Nairobi, December 2026.</p>
+  </div>
+
+</div>
+
+</body>
+</html>
