@@ -166,6 +166,22 @@
   button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
   .btnnote { font-size: .84rem; color: var(--muted); margin: 0; min-height: 1.3em; }
 
+  .preview { margin-top: 1rem; }
+  .previewttl {
+    font-family: var(--mono); font-size: .66rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 .4rem;
+  }
+  .preview pre {
+    font-family: var(--mono); font-size: .78rem; line-height: 1.5;
+    white-space: pre-wrap; overflow-wrap: break-word;
+    background: var(--sunk); border: 1px solid var(--line); border-radius: 8px;
+    padding: .75rem .85rem; margin: 0; color: var(--fg);
+    max-height: 17rem; overflow-y: auto;
+  }
+  .previewnote { font-size: .8rem; color: var(--muted); margin: .55rem 0 0; }
+  .previewnote a { color: var(--accent); }
+
   .privacy {
     background: var(--sunk); border: 1px solid var(--line);
     border-radius: 10px; padding: 1rem 1.05rem;
@@ -300,6 +316,12 @@
         <button type="button" class="ghost" id="mailBtn" disabled>Open in my mail app</button>
       </div>
       <p class="btnnote" id="btnnote">Write your reasoning to enable these.</p>
+
+      <div class="preview" id="preview" hidden>
+        <p class="previewttl">Exactly what would be handed over</p>
+        <pre id="previewText"></pre>
+        <p class="previewnote">Nothing above has left this page. If your device has no mail client configured the mail button will appear to do nothing, which is a fault of the device rather than of you: copy the text instead, or write to <a id="inlineMail" href="#"></a>.</p>
+      </div>
     </div>
   </div>
 
@@ -341,9 +363,14 @@
   var btnnote = document.getElementById("btnnote");
   var status  = document.getElementById("status");
   var plain   = document.getElementById("plainMail");
+  var preview = document.getElementById("preview");
+  var pvText  = document.getElementById("previewText");
+  var inline  = document.getElementById("inlineMail");
 
   plain.textContent = CONTACT;
   plain.href = "mailto:" + CONTACT;
+  inline.textContent = CONTACT;
+  inline.href = "mailto:" + CONTACT;
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -398,11 +425,9 @@
     var ok = why.value.trim().length > 0;
     copyBtn.disabled = !ok;
     mailBtn.disabled = !ok;
-    if (!ok) {
-      btnnote.textContent = "Write your reasoning to enable these.";
-    } else {
-      btnnote.textContent = "";
-    }
+    btnnote.textContent = ok ? "" : "Write your reasoning to enable these.";
+    preview.hidden = !ok;
+    if (ok) { pvText.textContent = compose(); }
   }
 
   function attribution() {
@@ -470,6 +495,11 @@
 
   slider.addEventListener("input", render);
   why.addEventListener("input", gate);
+  who.addEventListener("input", gate);
+  Array.prototype.forEach.call(
+    document.querySelectorAll('input[name="attr"]'),
+    function (el) { el.addEventListener("change", gate); }
+  );
   render();
 })();
 </script>
