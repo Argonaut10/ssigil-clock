@@ -10,11 +10,12 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='none' stroke='%2316625a' stroke-width='7'/%3E%3Cline x1='50' y1='50' x2='45' y2='28' stroke='%23161a19' stroke-width='7' stroke-linecap='round'/%3E%3Cline x1='50' y1='50' x2='35' y2='76' stroke='%23a8451a' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
+  /* No webfonts, no external anything. See the privacy note near the foot of the page. */
   :root {
     --bg: #f5f6f5;
     --surface: #ffffff;
+    --sunk: #eceeed;
     --fg: #161a19;
     --muted: #5a6562;
     --line: #dde2e0;
@@ -23,20 +24,23 @@
     --mark: #a8451a;
     --face: #ffffff;
     --dial: #16625a;
+    --ghost: #b9c4c1;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0f1312; --surface: #181d1c; --fg: #eaeeec; --muted: #98a4a0;
+      --bg: #0f1312; --surface: #181d1c; --sunk: #141918; --fg: #eaeeec; --muted: #98a4a0;
       --line: #28302e; --rule: #38423f; --accent: #68c8b9; --mark: #ec9461;
-      --face: #141918; --dial: #68c8b9;
+      --face: #141918; --dial: #68c8b9; --ghost: #45514e;
       color-scheme: dark;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #0f1312; --surface: #181d1c; --fg: #eaeeec; --muted: #98a4a0;
+    --bg: #0f1312; --surface: #181d1c; --sunk: #141918; --fg: #eaeeec; --muted: #98a4a0;
     --line: #28302e; --rule: #38423f; --accent: #68c8b9; --mark: #ec9461;
-    --face: #141918; --dial: #68c8b9;
+    --face: #141918; --dial: #68c8b9; --ghost: #45514e;
     color-scheme: dark;
   }
 
@@ -46,7 +50,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--fg);
-    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--sans);
     font-size: 17px;
     line-height: 1.55;
     -webkit-text-size-adjust: 100%;
@@ -61,60 +65,117 @@
     padding-block: calc(2.5rem + env(safe-area-inset-top, 0px)) calc(4rem + env(safe-area-inset-bottom, 0px));
   }
 
-  .hero { text-align: center; margin-bottom: 2rem; }
-  .dialwrap { width: min(220px, 60vw); margin: 0 auto 1.25rem; }
   svg { display: block; width: 100%; height: auto; }
 
+  .hero { text-align: center; margin-bottom: 2rem; }
+  .dialwrap { width: min(210px, 56vw); margin: 0 auto 1.1rem; }
   .reading {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: clamp(2.6rem, 14vw, 3.6rem);
+    font-family: var(--mono);
+    font-size: clamp(2.5rem, 13vw, 3.4rem);
     font-weight: 600; letter-spacing: -.02em;
     margin: 0; line-height: 1;
   }
   .caption {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-family: var(--mono);
     font-size: .7rem; font-weight: 600; letter-spacing: .14em;
     text-transform: uppercase; color: var(--accent);
     margin: .6rem 0 0;
   }
-  h1 {
-    font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em;
-    margin: 1.5rem 0 0; text-wrap: balance;
-  }
+  h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; margin: 1.4rem 0 0; text-wrap: balance; }
 
   p { margin: 0 0 1rem; }
   .lede { font-size: 1.05rem; }
   .muted { color: var(--muted); }
+  .small { font-size: .88rem; }
 
   h2 {
-    font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: .72rem; font-weight: 600; letter-spacing: .13em;
+    font-family: var(--mono);
+    font-size: .72rem; font-weight: 700; letter-spacing: .13em;
     text-transform: uppercase; color: var(--accent);
     margin: 2.25rem 0 .7rem;
     padding-bottom: .35rem; border-bottom: 1px solid var(--rule);
   }
 
-  .ask {
+  /* ---------- the proposal instrument ---------- */
+  .panel {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--mark);
-    border-radius: 8px;
-    padding: 1.1rem 1.15rem;
+    border-radius: 12px;
+    padding: 1.25rem 1.15rem 1.4rem;
     margin: 1.25rem 0;
   }
-  .ask p:last-child { margin-bottom: 0; }
-  .rule { font-weight: 600; }
-
-  .cta {
-    display: block; text-align: center;
-    background: var(--accent); color: var(--bg);
-    font-weight: 600; font-size: 1.05rem;
-    text-decoration: none;
-    padding: .95rem 1.25rem; border-radius: 8px;
-    margin: 1.5rem 0 .6rem;
+  .propdial { width: min(230px, 62vw); margin: 0 auto .4rem; }
+  .propread {
+    font-family: var(--mono);
+    font-size: 2.6rem; font-weight: 600; letter-spacing: -.02em;
+    text-align: center; margin: 0; line-height: 1;
   }
-  .cta:hover, .cta:focus { opacity: .9; }
-  .ctanote { font-size: .82rem; color: var(--muted); text-align: center; margin: 0; }
+  .delta {
+    text-align: center; font-size: .9rem; color: var(--muted);
+    margin: .55rem 0 1.1rem; min-height: 1.4em;
+  }
+  .delta b { color: var(--mark); font-weight: 600; }
+  .delta.easing b { color: var(--accent); }
+  .delta.same b { color: var(--accent); }
+
+  .sliderow { margin: 0 0 .3rem; }
+  input[type=range] {
+    width: 100%; margin: 0; accent-color: var(--mark);
+    height: 2rem;
+  }
+  .ticks {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: .66rem; color: var(--muted);
+    letter-spacing: .06em;
+  }
+  .hint { font-size: .82rem; color: var(--muted); text-align: center; margin: .9rem 0 0; }
+
+  label.fld { display: block; font-weight: 600; font-size: .92rem; margin: 1.4rem 0 .35rem; }
+  label.fld .req { color: var(--mark); font-weight: 400; }
+  .fldnote { font-size: .84rem; color: var(--muted); margin: 0 0 .5rem; }
+  textarea, input[type=text] {
+    width: 100%; font: inherit; font-size: .95rem;
+    color: var(--fg); background: var(--sunk);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: .7rem .8rem; resize: vertical;
+  }
+  textarea { min-height: 8.5rem; line-height: 1.5; }
+  textarea:focus, input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  fieldset { border: 0; margin: 1.4rem 0 0; padding: 0; }
+  legend { font-weight: 600; font-size: .92rem; padding: 0; margin-bottom: .45rem; }
+  .radio { display: flex; align-items: flex-start; gap: .55rem; margin: 0 0 .4rem; font-size: .93rem; }
+  .radio input { margin-top: .32rem; accent-color: var(--accent); flex: 0 0 auto; }
+
+  /* ---------- handover ---------- */
+  .handover { border-top: 1px solid var(--rule); margin-top: 1.6rem; padding-top: 1.3rem; }
+  .status {
+    font-family: var(--mono); font-size: .68rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 .7rem;
+  }
+  .btnrow { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 .7rem; }
+  button {
+    font: inherit; font-weight: 600; font-size: .98rem;
+    border-radius: 8px; padding: .8rem 1.1rem; cursor: pointer;
+    border: 1px solid var(--accent); background: var(--accent); color: var(--bg);
+    flex: 1 1 10rem;
+  }
+  button.ghost { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button:focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; }
+  .btnnote { font-size: .84rem; color: var(--muted); margin: 0; min-height: 1.3em; }
+
+  .privacy {
+    background: var(--sunk); border: 1px solid var(--line);
+    border-radius: 10px; padding: 1rem 1.05rem;
+    font-size: .88rem; color: var(--muted);
+    margin: 2rem 0 0;
+  }
+  .privacy p { margin: 0 0 .7rem; }
+  .privacy p:last-child { margin: 0; }
+  .privacy strong { color: var(--fg); }
+  .privacy a { color: var(--accent); }
 
   .meta {
     margin-top: 2.5rem; padding-top: 1.1rem;
@@ -123,9 +184,14 @@
   }
   .meta p { margin: 0 0 .5rem; }
   .meta a { color: var(--accent); }
+
+  .nojs { display: none; }
+  .nojs-on .nojs { display: block; }
+  .nojs-on .jsonly { display: none; }
 </style>
 </head>
-<body>
+<body class="nojs-on">
+<script>document.body.classList.remove('nojs-on');</script>
 
 <div class="wrap">
 
@@ -134,20 +200,14 @@
       <svg viewBox="0 0 200 200" role="img" aria-label="A clock face reading twenty-five minutes to midnight">
         <circle cx="100" cy="100" r="88" fill="var(--face)" stroke="var(--dial)" stroke-width="3"/>
         <g stroke="var(--dial)" stroke-width="3" stroke-linecap="round">
-          <line x1="100" y1="18" x2="100" y2="32"/>
-          <line x1="182" y1="100" x2="168" y2="100"/>
-          <line x1="100" y1="182" x2="100" y2="168"/>
-          <line x1="18" y1="100" x2="32" y2="100"/>
+          <line x1="100" y1="18" x2="100" y2="32"/><line x1="182" y1="100" x2="168" y2="100"/>
+          <line x1="100" y1="182" x2="100" y2="168"/><line x1="18" y1="100" x2="32" y2="100"/>
         </g>
         <g stroke="var(--dial)" stroke-width="1.5" stroke-linecap="round" opacity=".55">
-          <line x1="141" y1="28.9" x2="134.5" y2="40.2"/>
-          <line x1="171.1" y1="59" x2="159.8" y2="65.5"/>
-          <line x1="171.1" y1="141" x2="159.8" y2="134.5"/>
-          <line x1="141" y1="171.1" x2="134.5" y2="159.8"/>
-          <line x1="59" y1="171.1" x2="65.5" y2="159.8"/>
-          <line x1="28.9" y1="141" x2="40.2" y2="134.5"/>
-          <line x1="28.9" y1="59" x2="40.2" y2="65.5"/>
-          <line x1="59" y1="28.9" x2="65.5" y2="40.2"/>
+          <line x1="141" y1="28.9" x2="134.5" y2="40.2"/><line x1="171.1" y1="59" x2="159.8" y2="65.5"/>
+          <line x1="171.1" y1="141" x2="159.8" y2="134.5"/><line x1="141" y1="171.1" x2="134.5" y2="159.8"/>
+          <line x1="59" y1="171.1" x2="65.5" y2="159.8"/><line x1="28.9" y1="141" x2="40.2" y2="134.5"/>
+          <line x1="28.9" y1="59" x2="40.2" y2="65.5"/><line x1="59" y1="28.9" x2="65.5" y2="40.2"/>
         </g>
         <line x1="100" y1="100" x2="90.9" y2="59.0" stroke="var(--fg)" stroke-width="6" stroke-linecap="round"/>
         <line x1="100" y1="100" x2="70.0" y2="152.0" stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/>
@@ -159,7 +219,7 @@
     <h1>The SSIGIL Clock</h1>
   </div>
 
-  <p class="lede">Midnight is a cyber incident that triggers cascading, alliance-driven escalation. The Clock measures how close the international system is to it.</p>
+  <p class="lede">Midnight marks the threshold beyond which failures of cooperation, weaknesses in governance or the erosion of resilience might allow an incident to escalate past the point of effective control. It does not mean cyber war is inevitable. The Clock measures how close the international system stands to that threshold, and movement away from it reflects the opposite: deeper cooperation, more resilient infrastructure, sharper legal frameworks.</p>
 
   <h2>Why it exists</h2>
 
@@ -167,35 +227,252 @@
 
   <p>Courts and tribunals have the competence but need the consent of the states concerned, which has never been given in a case of this kind. The standing multilateral bodies need no consent, but their mandate covers responsible state behaviour in general rather than any particular allegation. A claim falls between the two.</p>
 
-  <p>What is missing is therefore not jurisdiction but competence, and competence is conferred by states. The gap is institutional rather than doctrinal, which is also why it can be closed.</p>
+  <p>What is missing is therefore not jurisdiction but competence, and competence is conferred by states. Mandates are given by the states that constitute such bodies and can be extended by them, so the question is institutional rather than doctrinal, and moving the hands back does not require a new treaty.</p>
+
+  <h2>What most likely carries an incident across</h2>
+
+  <p>The cohort's judgement is that the mechanism is not the severity of any single event but the operation of alliance commitments. A claim that a state failed to prevent harm, which can be neither substantiated nor withdrawn because no venue exists to examine it, is answered by pre-positioned collective commitments rather than by evidence. Each unexamined claim then does double work: it establishes nothing, and it aligns states against one another regardless. That is the 1914 parallel the report draws.</p>
 
   <h2>Who set it, and how</h2>
 
   <p>Twenty-one students and young researchers at the Summer School on Internet Governance and International Law, in Łódź, in July 2026. The time was reached by consensus in open debate. Opening proposals ranged from 23:30 to 23:45, and the published report records the reasoning for each, the counter-arguments that moved people, and the points on which the room could not agree.</p>
 
-  <h2>23:35 is a baseline, not a verdict</h2>
+  <h2>A baseline, not a verdict</h2>
 
-  <p>The cohort proposes that the Clock be reset at each Internet Governance Forum, owned and updated by the multistakeholder community, so that a sequence of readings shows a trajectory rather than a snapshot. This page is how that starts.</p>
+  <p>The cohort proposes that the Clock be reset at each Internet Governance Forum, owned and updated by the multistakeholder community, so that a sequence of readings shows a trajectory rather than a snapshot. Setting it is the exercise below.</p>
 
-  <div class="ask">
-    <p><span class="rule">Propose a time.</span> One rule carries over from the room that set it: every proposed move must be anchored in a norm, case or incident. Proposals without supporting reasoning are recorded, but they are not counted.</p>
-    <p class="muted">This is a call for reasoned submissions, not a poll. What you send becomes input to the next setting.</p>
+  <h2>Set your own reading</h2>
+
+  <div class="panel">
+    <div class="propdial">
+      <svg viewBox="0 0 200 200" role="img" aria-labelledby="dialLabel">
+        <title id="dialLabel">Your proposed time</title>
+        <circle cx="100" cy="100" r="88" fill="var(--face)" stroke="var(--dial)" stroke-width="3"/>
+        <g stroke="var(--dial)" stroke-width="3" stroke-linecap="round">
+          <line x1="100" y1="18" x2="100" y2="32"/><line x1="182" y1="100" x2="168" y2="100"/>
+          <line x1="100" y1="182" x2="100" y2="168"/><line x1="18" y1="100" x2="32" y2="100"/>
+        </g>
+        <g stroke="var(--dial)" stroke-width="1.5" stroke-linecap="round" opacity=".45">
+          <line x1="141" y1="28.9" x2="134.5" y2="40.2"/><line x1="171.1" y1="59" x2="159.8" y2="65.5"/>
+          <line x1="171.1" y1="141" x2="159.8" y2="134.5"/><line x1="141" y1="171.1" x2="134.5" y2="159.8"/>
+          <line x1="59" y1="171.1" x2="65.5" y2="159.8"/><line x1="28.9" y1="141" x2="40.2" y2="134.5"/>
+          <line x1="28.9" y1="59" x2="40.2" y2="65.5"/><line x1="59" y1="28.9" x2="65.5" y2="40.2"/>
+        </g>
+        <!-- ghost of the 23:35 baseline, so the reference stays visible -->
+        <line x1="100" y1="100" x2="70.0" y2="152.0" stroke="var(--ghost)" stroke-width="3"
+              stroke-linecap="round" stroke-dasharray="5 5"/>
+        <line id="hourHand" x1="100" y1="100" x2="90.9" y2="59.0" stroke="var(--fg)" stroke-width="6" stroke-linecap="round"/>
+        <line id="minHand"  x1="100" y1="100" x2="70.0" y2="152.0" stroke="var(--mark)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="5" fill="var(--fg)"/>
+      </svg>
+    </div>
+
+    <p class="propread" id="propRead">23:35</p>
+    <p class="delta same" id="delta">The cohort's reading.</p>
+
+    <div class="sliderow">
+      <input type="range" id="slider" min="0" max="60" step="1" value="35"
+             aria-label="Your reading, from 23:00 at the left to midnight at the right"
+             aria-describedby="propRead">
+      <div class="ticks"><span>23:00</span><span>23:30</span><span>MIDNIGHT</span></div>
+    </div>
+    <p class="hint jsonly">Drag to set your reading. The dashed hand marks 23:35.</p>
+    <p class="hint nojs">This control needs JavaScript. You can still write to us using the address at the foot of the page.</p>
+
+    <label class="fld" for="why">Your reasoning <span class="req">— required</span></label>
+    <p class="fldnote">The methodology asks one thing of you: anchor the move in a norm, case or incident, and justify it against competing readings of the same landscape. Proposals without supporting reasoning are recorded, but they are not counted.</p>
+    <textarea id="why" placeholder="Cite a norm, case, incident or development, and say what it changes."></textarea>
+
+    <label class="fld" for="who">Name and affiliation <span class="muted" style="font-weight:400">— optional</span></label>
+    <input type="text" id="who" placeholder="Leave blank to stay unattributed" autocomplete="off">
+
+    <fieldset>
+      <legend>If we publish your reasoning</legend>
+      <label class="radio"><input type="radio" name="attr" value="Attributed" checked> Quote me, with attribution</label>
+      <label class="radio"><input type="radio" name="attr" value="Anonymous"> Quote me, anonymously</label>
+      <label class="radio"><input type="radio" name="attr" value="Do not quote"> Do not quote me; count the reading only</label>
+    </fieldset>
+
+    <div class="handover jsonly">
+      <p class="status" id="status">Nothing has been sent</p>
+      <div class="btnrow">
+        <button type="button" id="copyBtn" disabled>Copy my submission</button>
+        <button type="button" class="ghost" id="mailBtn" disabled>Open in my mail app</button>
+      </div>
+      <p class="btnnote" id="btnnote">Write your reasoning to enable these.</p>
+    </div>
   </div>
 
-  <!-- ===================================================================
-       REPLACE the href below with the Google Form URL before going live.
-       The page address stays the same, so the printed QR code is unaffected
-       by this change, and by any later change of form.
-       =================================================================== -->
-  <a class="cta" href="#">Propose a time, with evidence</a>
-  <p class="ctanote">Takes about three minutes.</p>
+  <div class="privacy">
+    <p><strong>This page collects nothing.</strong> It is one static file served from GitHub Pages. It loads no fonts, scripts, images, trackers or analytics from any other site, sets no cookies, and stores nothing in your browser. What you type stays in this tab and is lost when you close it.</p>
+    <p>Neither button transmits anything. <strong>Copy</strong> places your submission on your clipboard, to send however you prefer. <strong>Open in my mail app</strong> hands the text to your own mail client with the fields filled in, where you can read, edit or discard it before deciding to send. In both cases you remain the only party who has it until you act.</p>
+    <p>If you send by email we will see your email address, which is unavoidable in email and is the trade for us collecting nothing else. The source of this page is public; you are welcome to read it before you type.</p>
+  </div>
 
   <div class="meta">
-    <p><strong>Twenty-Five Minutes to Midnight: The Accountability Gap</strong> — SSIGIL 2026. Summer School on Internet Governance and International Law, University of Łódź.</p>
+    <p><strong>Twenty-Five Minutes to Midnight: The Accountability Gap</strong> — a joint synthesis submission on behalf of the 2026 Summer School on Internet Governance and International Law (SSIGIL), University of Łódź, July 2026. Drafted by the SSIGIL 26 cohort. Facilitators: Jason Bonsall and Dr Joanna Kulesza.</p>
     <p>Presented at the 21st Internet Governance Forum, Nairobi, December 2026.</p>
+    <p>Submissions: <a id="plainMail" href="#">(address)</a></p>
   </div>
 
 </div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     SET THIS. The address submissions are sent to. A dedicated or
+     institutional address is better here than a personal one: it appears
+     in public and will attract scrapers.
+     ===================================================================== */
+  var CONTACT = "REPLACE-ME@example.org";
+
+  var BASELINE = 25;                   // minutes to midnight, the 2026 reading
+  var slider  = document.getElementById("slider");
+  var read    = document.getElementById("propRead");
+  var delta   = document.getElementById("delta");
+  var hourH   = document.getElementById("hourHand");
+  var minH    = document.getElementById("minHand");
+  var why     = document.getElementById("why");
+  var who     = document.getElementById("who");
+  var copyBtn = document.getElementById("copyBtn");
+  var mailBtn = document.getElementById("mailBtn");
+  var btnnote = document.getElementById("btnnote");
+  var status  = document.getElementById("status");
+  var plain   = document.getElementById("plainMail");
+
+  plain.textContent = CONTACT;
+  plain.href = "mailto:" + CONTACT;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function state() {
+    // The slider reads left to right as 23:00 through midnight, so a drag
+    // to the right advances the clock. Minutes to midnight is the inverse.
+    var past = parseInt(slider.value, 10);     // minutes past 23:00
+    var m = 60 - past;                         // minutes to midnight
+    var hh = (23 + Math.floor(past / 60)) % 24;
+    var mm = past % 60;
+    return { m: m, label: pad(hh) + ":" + pad(mm), hh: hh, mm: mm };
+  }
+
+  function hand(el, deg, len) {
+    var r = (deg - 90) * Math.PI / 180;
+    el.setAttribute("x2", (100 + len * Math.cos(r)).toFixed(2));
+    el.setAttribute("y2", (100 + len * Math.sin(r)).toFixed(2));
+  }
+
+  function describe(m) {
+    var d = BASELINE - m;                      // positive = closer to midnight
+    if (d === 0) return { text: "The cohort's reading.", same: true };
+    var n = Math.abs(d);
+    var unit = n === 1 ? "minute" : "minutes";
+    return {
+      text: n + " " + unit + (d > 0 ? " closer to" : " further from") + " midnight than 23:35.",
+      same: false,
+      closer: d > 0
+    };
+  }
+
+  function render() {
+    var s = state();
+    read.textContent = s.label;
+    hand(minH, s.mm * 6, 60);
+    hand(hourH, ((s.hh % 12) + s.mm / 60) * 30, 42);
+    var d = describe(s.m);
+    delta.innerHTML = "";
+    if (d.same) {
+      delta.className = "delta same";
+      delta.appendChild(document.createTextNode(d.text));
+    } else {
+      delta.className = d.closer ? "delta" : "delta easing";
+      var b = document.createElement("b");
+      b.textContent = d.text;
+      delta.appendChild(b);
+    }
+    gate();
+  }
+
+  function gate() {
+    var ok = why.value.trim().length > 0;
+    copyBtn.disabled = !ok;
+    mailBtn.disabled = !ok;
+    if (!ok) {
+      btnnote.textContent = "Write your reasoning to enable these.";
+    } else {
+      btnnote.textContent = "";
+    }
+  }
+
+  function attribution() {
+    var r = document.querySelector('input[name="attr"]:checked');
+    return r ? r.value : "Attributed";
+  }
+
+  function compose() {
+    var s = state();
+    var d = describe(s.m);
+    return [
+      "Proposed reading: " + s.label,
+      "Against the 23:35 baseline: " + (d.same ? "unchanged" : d.text.replace(/\.$/, "")),
+      "",
+      "Reasoning:",
+      why.value.trim(),
+      "",
+      "Name and affiliation: " + (who.value.trim() || "(not given)"),
+      "Publication: " + attribution()
+    ].join("\n");
+  }
+
+  function flash(msg) {
+    status.textContent = msg;
+    window.setTimeout(function () { status.textContent = "Nothing has been sent"; }, 4000);
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = compose();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); flash("Copied to your clipboard"); }
+      catch (e) { btnnote.textContent = "Could not copy automatically. Select the text in the box and copy it by hand."; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { flash("Copied to your clipboard"); },
+        fallback
+      );
+    } else {
+      fallback();
+    }
+  });
+
+  mailBtn.addEventListener("click", function () {
+    var s = state();
+    var body = compose();
+    if (body.length > 1800) {
+      btnnote.textContent = "That is long enough that some mail apps will truncate it. Use Copy instead, and paste it into a new message.";
+      return;
+    }
+    btnnote.textContent = "";
+    window.location.href = "mailto:" + encodeURIComponent(CONTACT) +
+      "?subject=" + encodeURIComponent("SSIGIL Clock proposal: " + s.label) +
+      "&body=" + encodeURIComponent(body);
+    flash("Handed to your mail app, unsent");
+  });
+
+  slider.addEventListener("input", render);
+  why.addEventListener("input", gate);
+  render();
+})();
+</script>
 
 </body>
 </html>
